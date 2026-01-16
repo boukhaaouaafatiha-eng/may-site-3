@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر فوريفر - العناية والصحة</title>
+
+<style>
+*{box-sizing:border-box;font-family:Tahoma}
+body{margin:0;background:#f4f6f8;color:#333}
+
+header{
+background:linear-gradient(135deg,#0f766e,#14b8a6);
+color:#fff;padding:20px
+}
+
+.header-content{
+max-width:1200px;margin:auto;
+display:flex;align-items:center;gap:15px;
+justify-content:center;flex-wrap:wrap;text-align:center
+}
+
+.logo img{
+width:80px;height:80px;
+background:#fff;border-radius:50%;
+padding:8px;object-fit:contain
+}
+
+.container{max-width:1200px;margin:auto;padding:20px}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px
+}
+
+.card{
+background:#fff;border-radius:16px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+padding:15px;display:flex;
+flex-direction:column
+}
+
+.card img{
+width:100%;height:200px;
+object-fit:contain;border-radius:12px;
+background:#f9fafb;margin-bottom:10px
+}
+
+.card h3{margin:10px 0;color:#0f766e}
+.desc{font-size:14px;line-height:1.7}
+.price{font-size:20px;font-weight:bold;margin:10px 0}
+
+.actions{display:flex;gap:10px}
+button,a.btn{
+flex:1;border:none;border-radius:12px;
+padding:10px;cursor:pointer;text-decoration:none;
+text-align:center;font-size:14px
+}
+
+.add{background:#14b8a6;color:#fff}
+.wa{background:#25d366;color:#fff}
+
+.cart{
+position:fixed;bottom:20px;left:20px;
+background:#0f766e;color:#fff;
+padding:12px 18px;border-radius:50px;
+cursor:pointer
+}
+
+footer{text-align:center;padding:15px;background:#e5e7eb}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-content">
+<div class="logo"><img src="SANTE ET BEAUTE (1).png"></div>
+<div>
+<h1>متجر فوريفر</h1>
+<p>منتجات أصلية – توصيل لجميع المدن</p>
+</div>
+</div>
+</header>
+
+<div class="container">
+<div class="products" id="products"></div>
+</div>
+
+<div class="cart" onclick="sendWhatsApp()">🛒 إرسال الطلب</div>
+
+<footer>
+© 2026 متجر فوريفر – الدفع عند الاستلام
+</footer>
+
+<script>
+const phone='212628726019';
+let cart=[];
+
+const products=[
+{name:'MOISTURIZING LOTION',price:180,img:'MOISTURIZIN.jpeg',desc:'مرطب بالصبار، يمنح نعومة وترطيب عميق.'},
+{name:'BRIGHT TOOTHGEL',price:120,img:'BRIGHT.jpeg',desc:'معجون أسنان طبيعي، يقوي اللثة ويبيض.'},
+{name:'ALOE VERA GELLY',price:160,img:'ALOE VERA GELLY.jpeg',desc:'جل مهدئ للحروق وحب الشباب.'},
+{name:'PROPOLLIS CREME',price:190,img:'PROPOLIS CREME.jpeg',desc:'كريم بالعكبر للبشرة الحساسة.'},
+{name:'SUNSCREEN ECRAN',price:200,img:'SUNSCREEN ECRAN.jpeg',desc:'واقي شمسي UVA و UVB.'},
+{name:'ABSORBENT C',price:220,img:'ABSORBANT C.jpeg',desc:'فيتامين C سريع الامتصاص.'},
+{name:'CALCIUM',price:210,img:'CALCIUM.jpeg',desc:'مكمل لتقوية العظام.'},
+{name:'HEAT LOTION',price:170,img:'HEAT LOTION.jpeg',desc:'لوشن لتخفيف آلام العضلات.'},
+{name:'BEE PROPOLIS & ROYAL JELLY',price:230,img:'BEE PROPOLIS ET ROYAL GELY.jpeg',desc:'تعزيز المناعة والطاقة.'},
+{name:'STICK DEODORANT',price:90,img:'STICK.jpeg',desc:'مزيل عرق طبيعي.'}
+];
+
+const container=document.getElementById('products');
+
+products.forEach((p,i)=>{
+container.innerHTML+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p class="desc">${p.desc}</p>
+<div class="price">${p.price} درهم</div>
+<div class="actions">
+<button class="add" onclick="addToCart(${i})">إضافة للسلة</button>
+<a class="btn wa" target="_blank"
+href="https://wa.me/${phone}?text=أرغب في طلب ${p.name}">
+واتساب
+</a>
+</div>
+</div>`;
+});
+
+function addToCart(i){
+cart.push(products[i]);
+alert('تمت إضافة المنتج');
+}
+
+function sendWhatsApp(){
+if(cart.length===0){alert('السلة فارغة');return;}
+let text='طلب:%0A';let total=0;
+cart.forEach(p=>{text+=`- ${p.name} (${p.price} درهم)%0A`;total+=p.price});
+text+=`المجموع: ${total} درهم`;
+window.open(`https://wa.me/${phone}?text=${text}`,'_blank');
+}
+</script>
+
+</body>
+</html>
